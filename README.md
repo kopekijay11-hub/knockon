@@ -1,31 +1,36 @@
 # KnockOn
 
-KnockOn is the product name.
-
-KnockOn publishes hand-made showcase digests: weekly summaries of what changed across a repository and what those changes affect.
-
-## What the digest is
-
-Each digest covers one repo over a defined window. It lists a small number of selected changes (digest items). For each item it states:
-
-- **What changed** — with a commit/PR link.
-- **What it affects** — named downstream service(s), with repo-sourced evidence links.
-- **Who owns it** — the named owner from the repo.
-
-No diff content is quoted. Every impact claim carries evidence or is omitted.
+KnockOn shows what changed across a team's GitHub repositories and what those
+changes affect. It is a weekly GitHub change digest for engineering teams.
 
 ## Who it is for
 
-Small engineering teams of 10–40 engineers. Flat $99/month (planned price, not a charge). No platform engineer required — each digest is hand-made from the repo itself, so teams can run it without dedicated platform staff.
+Engineering teams of 10–40 engineers who want to see, in one place, the
+changes landed across their repos each week and which downstream services or
+consumers those changes affect.
 
-## What this repo holds
+## Price
 
-This repo holds hand-made showcase digests. KnockOn is the product name; this repository is not a product yet — it is a showcase of what the digest looks like.
+Planned price is a flat $99/month per team. No platform engineer is required
+to run it.
 
-## Digest
+## Current ask
 
-- `digests/showcase-digest-02-opentelemetry-demo-2026-12-07.md` — Showcase digest 02: `open-telemetry/opentelemetry-demo`, window 2026-11-23 to 2026-12-07, 6 items.
+We are looking for volunteers from 10–40 person engineering teams to receive a hand-checked free weekly concierge digest. Reply by email or open an issue with (1) your team size, (2) a repo you would grant for the digest, and (3) where the digest should go. No credentials or tokens are requested in a reply; private-repo support is not ready as a product, so the first step is a conversation about access, not sending secrets. No commitment, no payment. No customer demand or payment is claimed for KnockOn at this stage.
 
-## Method
+## Public-repo examples
 
-See `METHOD.md`.
+The example digests in the `digests/` directory are built from public GitHub
+repositories only (SigNoz and OpenTelemetry). They are public-repo examples,
+not customer results, and no private repositories or customer data are
+involved.
+
+- [SigNoz weekly digest (2026-11-24 to 2026-12-08)](digests/showcase-digest-04-signoz-2026-12-15.md)
+- [OpenTelemetry demo digest (2026-12-07)](digests/showcase-digest-02-opentelemetry-demo-2026-12-07.md)
+
+## Contact
+
+Questions or interest in trialling a free weekly digest: kopekijay11@gmail.com,
+or open an issue at https://github.com/kopekijay11-hub/knockon/issues
+
+Public showcase repository: https://github.com/kopekijay11-hub/knockon

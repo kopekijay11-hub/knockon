@@ -1,27 +1,40 @@
 # Method
 
-KnockOn digests are hand-made, one per repo per window.
+This document describes how the KnockOn public-repo example digests are
+produced and the limitations that apply to them.
 
-## Item selection
+## Scope of examples
 
-Target 5–8 items per digest. Select only changes with the clearest cross-service or platform impact; drop single-service dependency bumps, narrow single-service changes, and duplicates of an already-covered theme.
+The example digests (SigNoz and OpenTelemetry) are built from public GitHub
+repositories only. No token is used, no private repository is read, and no
+customer data is involved. They are public-repo examples, not customer results.
 
-## Evidence requirement
+## Evidence rules
 
-Every impact claim carries evidence from the repo itself (file paths and line numbers, CODEOWNERS, PR metadata) or is omitted. No diff content is quoted.
+- No diff content is quoted in any digest item.
+- Every impact claim carries repository-sourced evidence (changed files, service
+  layout, helm charts, CI workflows, CODEOWNERS, PR metadata); impact claims
+  without evidence are omitted, never invented.
+- Each item states what changed (commit/PR link), what it affects (named
+  service/consumer, with repository evidence), who owns it (source named,
+  e.g. CODEOWNERS or PR author), and an impact class:
+  DOWNSTREAM when a named service/consumer other than the changed component is
+  evidenced, SAME-SERVICE when only the changed component itself is evidenced.
+  SAME-SERVICE impact is not presented as knock-on impact.
 
-## Per-item derivation log
+## Data handling
 
-Each item is logged as:
+- Secrets are redacted before persistence (field name and hash only).
+- Observed time and effective time are kept as separate fields; they are not
+  conflated.
 
-- Derived from deterministic data — merge date, author, SHA, PR from `git log` on the default branch; changed files from `git show --stat`; file contents and line references from the repo.
-- Needed human judgment — only the interpretive step (e.g. judging that a shared config change is cross-service-relevant).
+## Known limitations
 
-Ownership is deterministic (CODEOWNERS default owner plus PR author from `git log`).
-
-## Rules
-
-- 5–8 items per digest.
-- No impact claim without evidence.
-- No diff content quoted.
-- One per-item log of deterministic data vs human judgment.
+- Relevance filtering: digest selection is heuristic and may over- or
+  under-represent particular repositories; this is a known limitation, not a
+  guarantee of the most important changes.
+- Knock-on (downstream) impact is only claimed when evidenced by a named
+  service or consumer; single-repo changes are labelled SAME-SERVICE, never
+  presented as knock-on impact.
+- Customer demand is unvalidated. No engineer has been contacted, no payment
+  has been received, and no team has committed to use KnockOn.
