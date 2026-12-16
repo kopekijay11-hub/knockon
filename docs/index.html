@@ -43,12 +43,12 @@
 <main>
 <header>
 <h1>KnockOn</h1>
-<p class="dek">What changed across your GitHub repos this week — and what it affects.</p>
+<p class="dek">What changed across your GitHub repos this week — and the affected service or component for each change.</p>
 </header>
 
 <section>
 <h2>The problem</h2>
-<p>Changes land across dozens of repositories every week. Nobody has one place to see what changed and what it affects. Teams usually learn from a Slack ping, an untagged PR, or breakage.</p>
+<p>Changes land across dozens of repositories every week. Nobody has one place to see what changed and which service or component it affected. Teams usually learn from a Slack ping, an untagged PR, or breakage.</p>
 </section>
 
 <section>
@@ -56,18 +56,19 @@
 <ul>
 <li>A weekly digest is delivered to Slack or email — no dashboard to check.</li>
 <li>Every item carries a commit/PR link, the affected service or consumer, an owner, and repository evidence.</li>
-<li>No diff content is quoted, and impact claims carry evidence or are omitted.</li>
+<li>No diff content is quoted, and impact claims carry evidence or are omitted. Downstream effects are reported only where evidenced; the current public example shows same-service effects only (downstream impact not yet proven).</li>
 </ul>
 </section>
 
 <section>
 <h2 class="label">Sample digest</h2>
 <h2>Sample digest — SigNoz, public repositories, 2026-11-24 to 2026-12-08. Public-repo example, not a customer result.</h2>
+<p class="note">Correction (2026-12-16): two items below (#983, #984) were previously labelled DOWNSTREAM. A cold-run regression review found those claims were a hardcoded-keyword artefact (chart self-deployment within the same chart component), not evidenced downstream impact on a named separate consumer/service. They are reclassified to SAME-SERVICE. The current public examples evidence same-service effects only; downstream impact is not yet proven.</p>
 
 <div class="card">
 <h3>feat(audit-logs): add audit-logs explorer (#13817)</h3>
 <p><strong>What changed:</strong> feat(audit-logs): add audit-logs explorer (#13817). <a href="https://github.com/SigNoz/signoz/commit/7da879382b2b4ae43180136ac158df1406fc7d56" rel="nofollow">Commit</a> (<a href="https://github.com/SigNoz/signoz/pull/13817" rel="nofollow">PR</a>)</p>
-<p><strong>What it affects:</strong> frontend service (repo `signoz`). Evidence: cmd/authz.go:141 (changed in 7da879382b2b); also changed: docs/api/openapi.yml, frontend/.storybook/preview.tsx, frontend/public/locales/en-GB/titles.json, frontend/public/locales/en/titles.json.</p>
+<p><strong>Affected:</strong> frontend service (repo `signoz`). Evidence: cmd/authz.go:141 (changed in 7da879382b2b); also changed: docs/api/openapi.yml, frontend/.storybook/preview.tsx, frontend/public/locales/en-GB/titles.json, frontend/public/locales/en/titles.json.</p>
 <p class="meta"><strong>Impact class:</strong> <span class="badge badge-ss">SAME-SERVICE</span></p>
 <p class="meta"><strong>Owner:</strong> @SigNoz/maintainers per `.github/CODEOWNERS`; PR author hardik-signoz.</p>
 </div>
@@ -75,7 +76,7 @@
 <div class="card">
 <h3>refactor(query-builder): remove the legacy v3/v4 query code (#13757)</h3>
 <p><strong>What changed:</strong> refactor(query-builder): remove the legacy v3/v4 query code (#13757). <a href="https://github.com/SigNoz/signoz/commit/7ee8e18863406890a5c0a429dc66f87eea8617b8" rel="nofollow">Commit</a> (<a href="https://github.com/SigNoz/signoz/pull/13757" rel="nofollow">PR</a>)</p>
-<p><strong>What it affects:</strong> frontend service (repo `signoz`). Evidence: frontend/src/api/index.ts:18 (changed in 7ee8e1886340); also changed: frontend/src/api/metrics/getQueryRange.ts, frontend/src/api/queryBuilder/getAggregateAttribute.ts, frontend/src/api/queryBuilder/getAttributeKeys.ts, frontend/src/api/queryBuilder/getAttributeSuggestions.ts.</p>
+<p><strong>Affected:</strong> frontend service (repo `signoz`). Evidence: frontend/src/api/index.ts:18 (changed in 7ee8e1886340); also changed: frontend/src/api/metrics/getQueryRange.ts, frontend/src/api/queryBuilder/getAggregateAttribute.ts, frontend/src/api/queryBuilder/getAttributeKeys.ts, frontend/src/api/queryBuilder/getAttributeSuggestions.ts.</p>
 <p class="meta"><strong>Impact class:</strong> <span class="badge badge-ss">SAME-SERVICE</span></p>
 <p class="meta"><strong>Owner:</strong> @SigNoz/maintainers per `.github/CODEOWNERS`; PR author Aditya Singh.</p>
 </div>
@@ -83,7 +84,7 @@
 <div class="card">
 <h3>feat(dashboard): add distribution panel spec (#13535)</h3>
 <p><strong>What changed:</strong> feat(dashboard): add distribution panel spec (#13535). <a href="https://github.com/SigNoz/signoz/commit/084a127beea6ef40b47668d77866dca3d8d39877" rel="nofollow">Commit</a> (<a href="https://github.com/SigNoz/signoz/pull/13535" rel="nofollow">PR</a>)</p>
-<p><strong>What it affects:</strong> frontend service (repo `signoz`). Evidence: frontend/src/api/generated/services/sigNoz.schemas.ts:7251,7252,7253,7254,7255,7256,7257,7258,7259,7260 (+113 more lines) (changed in 084a127beea6); also changed: docs/api/openapi.yml, frontend/src/api/v5/queryRange/prepareQueryRangePayloadV5.ts, frontend/src/components/QueryBuilderV2/QueryV2/QueryAddOns/QueryAddOns.styles.scss, frontend/src/components/QueryBuilderV2/QueryV2/QueryAddOns/QueryAddOns.tsx.</p>
+<p><strong>Affected:</strong> frontend service (repo `signoz`). Evidence: frontend/src/api/generated/services/sigNoz.schemas.ts:7251,7252,7253,7254,7255,7256,7257,7258,7259,7260 (+113 more lines) (changed in 084a127beea6); also changed: docs/api/openapi.yml, frontend/src/api/v5/queryRange/prepareQueryRangePayloadV5.ts, frontend/src/components/QueryBuilderV2/QueryV2/QueryAddOns/QueryAddOns.styles.scss, frontend/src/components/QueryBuilderV2/QueryV2/QueryAddOns/QueryAddOns.tsx.</p>
 <p class="meta"><strong>Impact class:</strong> <span class="badge badge-ss">SAME-SERVICE</span></p>
 <p class="meta"><strong>Owner:</strong> @SigNoz/maintainers per `.github/CODEOWNERS`; PR author Abhi kumar.</p>
 </div>
@@ -91,7 +92,7 @@
 <div class="card">
 <h3>build(deps): upgrade to go 1.27 and opentelemetry collector v0.166.0 (#1005)</h3>
 <p><strong>What changed:</strong> build(deps): upgrade to go 1.27 and opentelemetry collector v0.166.0 (#1005). <a href="https://github.com/SigNoz/signoz-otel-collector/commit/850fd2d3ed32e38600dcb5c4385ab3ef305bc05d" rel="nofollow">Commit</a> (<a href="https://github.com/SigNoz/signoz-otel-collector/pull/1005" rel="nofollow">PR</a>)</p>
-<p><strong>What it affects:</strong> service `signozotelcollector` (repo `signoz-otel-collector`). Evidence: .github/workflows/build-staging.yaml:68 (changed in 850fd2d3ed32); also changed: .github/workflows/build.yaml, .github/workflows/ci.yaml, .github/workflows/gor-signozotelcollector.yaml, .golangci.yml.</p>
+<p><strong>Affected:</strong> service `signozotelcollector` (repo `signoz-otel-collector`). Evidence: .github/workflows/build-staging.yaml:68 (changed in 850fd2d3ed32); also changed: .github/workflows/build.yaml, .github/workflows/ci.yaml, .github/workflows/gor-signozotelcollector.yaml, .golangci.yml.</p>
 <p class="meta"><strong>Impact class:</strong> <span class="badge badge-ss">SAME-SERVICE</span></p>
 <p class="meta"><strong>Owner:</strong> @SigNoz/maintainers per `.github/CODEOWNERS`; PR author Tushar Vats.</p>
 </div>
@@ -99,15 +100,16 @@
 <div class="card">
 <h3>fix(signoz): set the namespace on every namespaced object (#983)</h3>
 <p><strong>What changed:</strong> fix(signoz): set the namespace on every namespaced object (#983). <a href="https://github.com/SigNoz/charts/commit/0bd5c89e7c2d89e475b15474f3e3d2638b4a37bc" rel="nofollow">Commit</a> (<a href="https://github.com/SigNoz/charts/pull/983" rel="nofollow">PR</a>)</p>
-<p><strong>What it affects:</strong> otel-collector service (repo `charts`). Evidence: charts/signoz/templates/otel-collector/clusterrole.yaml (present at 0bd5c89e7c2d); also changed: charts/signoz/UPGRADING.md, charts/signoz/templates/otel-collector/clusterrolebinding.yaml, charts/signoz/templates/otel-collector/configmap.yaml, charts/signoz/templates/otel-collector/deployment.yaml.</p>
-<p class="meta"><strong>Impact class:</strong> <span class="badge badge-ds">DOWNSTREAM</span></p>
+<p><strong>Affected:</strong> otel-collector service (repo `charts`). Evidence: charts/signoz/templates/otel-collector/clusterrole.yaml (present at 0bd5c89e7c2d); also changed: charts/signoz/UPGRADING.md, charts/signoz/templates/otel-collector/clusterrolebinding.yaml, charts/signoz/templates/otel-collector/configmap.yaml, charts/signoz/templates/otel-collector/deployment.yaml.</p>
+<p class="meta"><strong>Impact class:</strong> <span class="badge badge-ss">SAME-SERVICE</span></p>
+<p class="meta"><em>Correction (2026-12-16): previously labelled DOWNSTREAM; reclassified to SAME-SERVICE after cold2 regression review showed the claim was a hardcoded-keyword artefact (same chart component), not evidenced downstream impact on a named separate consumer/service.</em></p>
 <p class="meta"><strong>Owner:</strong> @SigNoz/maintainers per `.github/CODEOWNERS`; PR author Nageshbansal.</p>
 </div>
 
 <div class="card">
 <h3>fix(paginate): stop list tools returning a page the caller did not ask for (#494)</h3>
 <p><strong>What changed:</strong> fix(paginate): stop list tools returning a page the caller did not ask for (#494). <a href="https://github.com/SigNoz/signoz-mcp-server/commit/da6262a256985ea2c6055b26c244c5e8b9ae762a" rel="nofollow">Commit</a> (<a href="https://github.com/SigNoz/signoz-mcp-server/pull/494" rel="nofollow">PR</a>)</p>
-<p><strong>What it affects:</strong> package `paginate` (repo `signoz-mcp-server`). Evidence: internal/client/ai.go:15 (changed in da6262a25698); also changed: internal/client/api.go, internal/client/client.go, internal/client/notification_channels.go, internal/handler/tools/ai_pricing.go.</p>
+<p><strong>Affected:</strong> package `paginate` (repo `signoz-mcp-server`). Evidence: internal/client/ai.go:15 (changed in da6262a25698); also changed: internal/client/api.go, internal/client/client.go, internal/client/notification_channels.go, internal/handler/tools/ai_pricing.go.</p>
 <p class="meta"><strong>Impact class:</strong> <span class="badge badge-ss">SAME-SERVICE</span></p>
 <p class="meta"><strong>Owner:</strong> @SigNoz/maintainers per `.github/CODEOWNERS`; PR author Vishal Sharma.</p>
 </div>
@@ -115,15 +117,16 @@
 <div class="card">
 <h3>feat(signoz): add gateway api routes and tidy the ingresses (#984)</h3>
 <p><strong>What changed:</strong> feat(signoz): add gateway api routes and tidy the ingresses (#984). <a href="https://github.com/SigNoz/charts/commit/2859e48ec485a1f1d2ed3e43ffa17fa49d6f07d7" rel="nofollow">Commit</a> (<a href="https://github.com/SigNoz/charts/pull/984" rel="nofollow">PR</a>)</p>
-<p><strong>What it affects:</strong> otel-collector service (repo `charts`). Evidence: charts/signoz/templates/otel-collector/grpcroute.yaml:1,2,3,4,5,6,7,8,9 (changed in 2859e48ec485); also changed: charts/signoz/README.md, charts/signoz/README.md.gotmpl, charts/signoz/UPGRADING.md, charts/signoz/templates/NOTES.txt.</p>
-<p class="meta"><strong>Impact class:</strong> <span class="badge badge-ds">DOWNSTREAM</span></p>
+<p><strong>Affected:</strong> otel-collector service (repo `charts`). Evidence: charts/signoz/templates/otel-collector/grpcroute.yaml:1,2,3,4,5,6,7,8,9 (changed in 2859e48ec485); also changed: charts/signoz/README.md, charts/signoz/README.md.gotmpl, charts/signoz/UPGRADING.md, charts/signoz/templates/NOTES.txt.</p>
+<p class="meta"><strong>Impact class:</strong> <span class="badge badge-ss">SAME-SERVICE</span></p>
+<p class="meta"><em>Correction (2026-12-16): previously labelled DOWNSTREAM; reclassified to SAME-SERVICE after cold2 regression review showed the claim was a hardcoded-keyword artefact (same chart component), not evidenced downstream impact on a named separate consumer/service.</em></p>
 <p class="meta"><strong>Owner:</strong> @SigNoz/maintainers per `.github/CODEOWNERS`; PR author Nageshbansal.</p>
 </div>
 
 <div class="card">
 <h3>feat(signozclickhousemetrics): use timebucketedset for time_series_v4 rows (#926)</h3>
 <p><strong>What changed:</strong> feat(signozclickhousemetrics): use timebucketedset for time_series_v4 rows (#926). <a href="https://github.com/SigNoz/signoz-otel-collector/commit/a6a26289d6a583a1263e64699a6e774df5906a67" rel="nofollow">Commit</a> (<a href="https://github.com/SigNoz/signoz-otel-collector/pull/926" rel="nofollow">PR</a>)</p>
-<p><strong>What it affects:</strong> package `timebucketedset` (repo `signoz-otel-collector`). Evidence: exporter/signozclickhousemetrics/batch.go:8,19,20,21,22,23,24,25,26,27 (+55 more lines) (changed in a6a26289d6a5); also changed: exporter/signozclickhousemetrics/README.md, exporter/signozclickhousemetrics/batch_test.go, exporter/signozclickhousemetrics/config.go, exporter/signozclickhousemetrics/config_test.go.</p>
+<p><strong>Affected:</strong> package `timebucketedset` (repo `signoz-otel-collector`). Evidence: exporter/signozclickhousemetrics/batch.go:8,19,20,21,22,23,24,25,26,27 (+55 more lines) (changed in a6a26289d6a5); also changed: exporter/signozclickhousemetrics/README.md, exporter/signozclickhousemetrics/batch_test.go, exporter/signozclickhousemetrics/config.go, exporter/signozclickhousemetrics/config_test.go.</p>
 <p class="meta"><strong>Impact class:</strong> <span class="badge badge-ss">SAME-SERVICE</span></p>
 <p class="meta"><strong>Owner:</strong> @SigNoz/maintainers per `.github/CODEOWNERS`; PR author Pandey.</p>
 </div>

@@ -1,14 +1,16 @@
 # KnockOn
 Demo page: https://kopekijay11-hub.github.io/knockon/
 
-KnockOn shows what changed across a team's GitHub repositories and what those
-changes affect. It is a weekly GitHub change digest for engineering teams.
+KnockOn shows what changed across a team's GitHub repositories each week. It is
+a weekly GitHub change digest for engineering teams.
 
 ## Who it is for
 
 Engineering teams of 10–40 engineers who want to see, in one place, the
-changes landed across their repos each week and which downstream services or
-consumers those changes affect.
+changes landed across their repos each week and the affected service or
+component for each change. Downstream effects are reported only where there is
+evidence; the current public examples show same-service effects and downstream
+impact is not yet proven.
 
 ## Price
 

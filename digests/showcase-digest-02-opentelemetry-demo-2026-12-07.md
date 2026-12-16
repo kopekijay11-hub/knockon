@@ -8,51 +8,51 @@
 
 ## Header
 
-The initial two-week window (2026-11-23 to 2026-12-07) held **111** merged commits/PRs on main, well above the 5-item minimum, so no window widening was needed. Per the work order I selected the 6 with the clearest cross-service/platform impact and dropped the rest (see "Dropped items"). All 111 merged commits/PRs were reviewed from `git log` on main; each listed below carries a commit/PR link, an affected service, an owner, and a repo-sourced evidence link. No diff content is quoted.
+The initial two-week window (2026-11-23 to 2026-12-07) held **111** merged commits/PRs on main, well above the 5-item minimum, so no window widening was needed. Per the work order I selected 6 with clear platform/shared-config impact and dropped the rest (see "Dropped items"). All 111 merged commits/PRs were reviewed from `git log` on main; each listed below carries a commit/PR link, an affected service/component, an owner, and a repo-sourced evidence link. No diff content is quoted. This digest evidences same-service/platform effects within the demo; downstream impact beyond the changed component is not claimed.
 
 ## Digest items (6 of 111 selected)
 
-Each item states what changed, what it affects (named downstream service(s), with repo evidence), who owns it (source named), and an evidence link.
+Each item states what changed, the affected service/component (named, with repo evidence), who owns it (source named), and an evidence link. Downstream effects are reported only where evidenced; this digest's items are same-service/platform effects.
 
 ### 1. [ci] Build only changed images in telemetry tests (#4439)
 
 - **What changed:** CI telemetry test workflows now build only the images affected by a PR (detected via `internal/tools/changed_images.py`, which inspects Dockerfile inputs, compose build config, `pb/`, `src/shared/`, `telemetry-schema/` and `.env` build args) and pull the rest from GHCR `latest-*` tags rebuilt from main, instead of rebuilding every demo image (~15 min) on each approval. Pushes to main and manual runs still build everything. PR #4439, merged 2026-12-04 by Juliano Costa. Commit: https://github.com/open-telemetry/opentelemetry-demo/commit/2f1422df0fc348e9302fc3a196af4df9244e60e7  (PR: https://github.com/open-telemetry/opentelemetry-demo/pull/4439)
-- **What it affects:** Telemetry tests for every service in the demo (platform-wide CI). Evidence: `.github/workflows/run-telemetry-tests.yml`, `.github/workflows/run-agentic-telemetry-tests.yml`, `.github/workflows/component-build-images.yml`, `internal/tools/changed_images.py`, `Makefile` (5 files changed).
+- **Affected service/component:** Telemetry tests for every service in the demo (platform-wide CI). Evidence: `.github/workflows/run-telemetry-tests.yml`, `.github/workflows/run-agentic-telemetry-tests.yml`, `.github/workflows/component-build-images.yml`, `internal/tools/changed_images.py`, `Makefile` (5 files changed).
 - **Who owns it:** `@open-telemetry/demo-approvers` per `.github/CODEOWNERS` (`* @open-telemetry/demo-approvers`); PR author Juliano Costa.
 
 ### 2. [product-catalog] Switch OTLP exporters to HTTP (#4437)
 
 - **What changed:** Switched the exporters in the shared `otel-config.yml` from `otlp_grpc` to `otlp_http` (logs/metrics/traces to `${OTEL_EXPORTER_OTLP_ENDPOINT}/v1/{logs,metrics,traces}`) and pointed product-catalog at the collector's OTLP/HTTP port. PR #4437, merged 2026-12-02 by Juliano Costa. Commit: https://github.com/open-telemetry/opentelemetry-demo/commit/2081c5d3eb389a26bdc89dd27c18fb4f0648014a  (PR: https://github.com/open-telemetry/opentelemetry-demo/pull/4437)
-- **What it affects:** `product-catalog` service telemetry via the shared `otel-config.yml`. Evidence: `otel-config.yml:11-12,17-18,25-26` (`otlp_http` exporters); `compose.yaml:545` product-catalog `OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}` (`compose.yaml:550` `OTEL_SERVICE_NAME=product-catalog`).
+- **Affected service/component:** `product-catalog` service telemetry via the shared `otel-config.yml`. Evidence: `otel-config.yml:11-12,17-18,25-26` (`otlp_http` exporters); `compose.yaml:545` product-catalog `OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}` (`compose.yaml:550` `OTEL_SERVICE_NAME=product-catalog`).
 - **Who owns it:** `@open-telemetry/demo-approvers` per `.github/CODEOWNERS`; PR author Juliano Costa.
 
 ### 3. [ad] Configure the Java agent with a declarative configuration file (#4438)
 
 - **What changed:** The `ad` service Java agent now loads the shared `otel-config.yml` through `OTEL_CONFIG_FILE` instead of `OTEL_*` environment variables, and moves Log4j MDC attributes and SDK self-observability into `instrumentation/development.java`. PR #4438, merged 2026-12-03 by Juliano Costa. Commit: https://github.com/open-telemetry/opentelemetry-demo/commit/7b55b7211ca95d4b1145f133e388085f5545557b  (PR: https://github.com/open-telemetry/opentelemetry-demo/pull/4438)
-- **What it affects:** `ad` service telemetry (Java agent config via the shared `otel-config.yml`). Evidence: `compose.yaml:60` (`OTEL_CONFIG_FILE=/otel-config.yml` in the `ad` block), `compose.yaml:75` (volume mount `./otel-config.yml:/otel-config.yml`), `otel-config.yml` (file_format 1.2, `instrumentation/development.java`).
+- **Affected service/component:** `ad` service telemetry (Java agent config via the shared `otel-config.yml`). Evidence: `compose.yaml:60` (`OTEL_CONFIG_FILE=/otel-config.yml` in the `ad` block), `compose.yaml:75` (volume mount `./otel-config.yml:/otel-config.yml`), `otel-config.yml` (file_format 1.2, `instrumentation/development.java`).
 - **Who owns it:** `@open-telemetry/demo-approvers` per `.github/CODEOWNERS`; PR author Juliano Costa.
 
 ### 4. [frontend] Switch OTLP exporters from GRPC to HTTP (#4441)
 
 - **What changed:** frontend switched its OTLP trace/metric/log exporters from `-otlp-grpc` to `-otlp-proto` (OTLP/HTTP) and pointed the exporter at the collector's HTTP port in compose.yaml. PR #4441, merged 2026-12-03 by Srinjoy Mukherjee. Commit: https://github.com/open-telemetry/opentelemetry-demo/commit/f03539f32c5508508854be5aef402ea2ecb9fcb6  (PR: https://github.com/open-telemetry/opentelemetry-demo/pull/4441)
-- **What it affects:** `frontend` service telemetry. Evidence: `compose.yaml:284` frontend `OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}` (`compose.yaml:287` `OTEL_SERVICE_NAME=frontend`); `src/frontend/utils/telemetry/Instrumentation.js:6-8` (imports `OTLPTraceExporter`/`OTLPMetricExporter`/`OTLPLogExporter` from `@opentelemetry/exporter-*-otlp-proto`).
+- **Affected service/component:** `frontend` service telemetry. Evidence: `compose.yaml:284` frontend `OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}` (`compose.yaml:287` `OTEL_SERVICE_NAME=frontend`); `src/frontend/utils/telemetry/Instrumentation.js:6-8` (imports `OTLPTraceExporter`/`OTLPMetricExporter`/`OTLPLogExporter` from `@opentelemetry/exporter-*-otlp-proto`).
 - **Who owns it:** `@open-telemetry/demo-approvers` per `.github/CODEOWNERS`; PR author Srinjoy Mukherjee.
 
 ### 5. [load-generator] Switch OTLP exporter to HTTP (#4431)
 
 - **What changed:** load-generator switched its OTLP trace/metric/log exporters to the HTTP (`opentelemetry.exporter.otlp.proto.http`) exporters. PR #4431, merged 2026-12-01 by Srinjoy Mukherjee. Commit: https://github.com/open-telemetry/opentelemetry-demo/commit/eae3e8691a3349dee133b8754ec9a47868769e98  (PR: https://github.com/open-telemetry/opentelemetry-demo/pull/4431)
-- **What it affects:** `load-generator` service telemetry. Evidence: `compose.yaml:451` load-generator `OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}` (`compose.yaml:455` `OTEL_SERVICE_NAME=load-generator`); `src/load-generator/locustfile.py:22-23,30` (imports `OTLPMetricExporter`/`OTLPSpanExporter`/`OTLPLogExporter` from `opentelemetry.exporter.otlp.proto.http`).
+- **Affected service/component:** `load-generator` service telemetry. Evidence: `compose.yaml:451` load-generator `OTEL_EXPORTER_OTLP_ENDPOINT=http://${OTEL_COLLECTOR_HOST}:${OTEL_COLLECTOR_PORT_HTTP}` (`compose.yaml:455` `OTEL_SERVICE_NAME=load-generator`); `src/load-generator/locustfile.py:22-23,30` (imports `OTLPMetricExporter`/`OTLPSpanExporter`/`OTLPLogExporter` from `opentelemetry.exporter.otlp.proto.http`).
 - **Who owns it:** `@open-telemetry/demo-approvers` per `.github/CODEOWNERS`; PR author Srinjoy Mukherjee.
 
 ### 6. feat(frontend)! instrument the browser with the OpenTelemetry browser SDK (#4329)
 
 - **What changed:** frontend replaced the hand-rolled browser tracer with `@opentelemetry/browser-sdk` and `@opentelemetry/browser-instrumentation` (fetch, XHR, document load, web vitals, click, error, console, navigation timing spans; logs signal exported via OTLP). PR #4329, merged 2026-11-26 by Maxime Quentin. Commit: https://github.com/open-telemetry/opentelemetry-demo/commit/d22825002e48923e451edcc37a965a7db9b50f32  (PR: https://github.com/open-telemetry/opentelemetry-demo/pull/4329)
-- **What it affects:** `frontend` browser telemetry. Evidence: `src/frontend/package.json:22-23` (`@opentelemetry/browser-sdk: 0.9.1`, `@opentelemetry/browser-instrumentation: 0.12.1`); PR also changed `src/frontend/pages/_document.tsx`, `src/frontend/utils/telemetry/Instrumentation.js`, `src/otel-collector/otelcol-config.yml`.
+- **Affected service/component:** `frontend` browser telemetry. Evidence: `src/frontend/package.json:22-23` (`@opentelemetry/browser-sdk: 0.9.1`, `@opentelemetry/browser-instrumentation: 0.12.1`); PR also changed `src/frontend/pages/_document.tsx`, `src/frontend/utils/telemetry/Instrumentation.js`, `src/otel-collector/otelcol-config.yml`.
 - **Who owns it:** `@open-telemetry/demo-approvers` per `.github/CODEOWNERS`; PR author Maxime Quentin.
 
 ## Dropped items (105 of 111)
 
-Dropped because they are single-service dependency bumps, narrow single-service changes, or duplicate the OTLP/HTTP theme already covered above, so they do not show the clearest cross-service/platform impact:
+Dropped because they are single-service dependency bumps, narrow single-service changes, or duplicate the OTLP/HTTP theme already covered above, so they do not show the clearest platform/shared-config impact:
 - ~80 `chore(deps): update src-*` / `fix(deps):` / `chore(deps):` PRs (e.g. #4421–#4430, #4407–#4418) — single-service dependency or docker digest bumps.
 - #4401 cart / #4402 payment OTLP/HTTP compose changes — same single-service OTLP/HTTP theme as #4441/#4431/#4437, narrower scope.
 - #4440/#4399/#4338/#4336 single-service telemetry/feature changes (product-catalog, currency, checkout) — no shared-file/platform impact.

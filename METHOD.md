@@ -15,12 +15,13 @@ customer data is involved. They are public-repo examples, not customer results.
 - Every impact claim carries repository-sourced evidence (changed files, service
   layout, helm charts, CI workflows, CODEOWNERS, PR metadata); impact claims
   without evidence are omitted, never invented.
-- Each item states what changed (commit/PR link), what it affects (named
-  service/consumer, with repository evidence), who owns it (source named,
-  e.g. CODEOWNERS or PR author), and an impact class:
-  DOWNSTREAM when a named service/consumer other than the changed component is
-  evidenced, SAME-SERVICE when only the changed component itself is evidenced.
-  SAME-SERVICE impact is not presented as knock-on impact.
+- Each item states what changed (commit/PR link), the affected service/component
+  (named, with repository evidence), who owns it (source named, e.g. CODEOWNERS
+  or PR author), and an impact class: DOWNSTREAM when a named service/consumer
+  other than the changed component is evidenced, SAME-SERVICE when only the
+  changed component itself is evidenced. SAME-SERVICE impact is not presented as
+  knock-on/downstream impact. Current public example digests evidence
+  same-service effects; downstream impact is not yet proven.
 
 ## Data handling
 
@@ -35,6 +36,7 @@ customer data is involved. They are public-repo examples, not customer results.
   guarantee of the most important changes.
 - Knock-on (downstream) impact is only claimed when evidenced by a named
   service or consumer; single-repo changes are labelled SAME-SERVICE, never
-  presented as knock-on impact.
+  presented as knock-on impact. The current public digests contain no evidenced
+  downstream-impact claims.
 - Customer demand is unvalidated. No engineer has been contacted, no payment
   has been received, and no team has committed to use KnockOn.
