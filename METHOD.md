@@ -40,3 +40,7 @@ customer data is involved. They are public-repo examples, not customer results.
   downstream-impact claims.
 - Customer demand is unvalidated. No engineer has been contacted, no payment
   has been received, and no team has committed to use KnockOn.
+- Downstream-impact suppression (2026-12-16): cold test on unseen orgs returned
+  30/40 items correct; downstream-impact claims produced false positives, with 8
+  false downstream claims removed by hand. Downstream claims are suppressed in
+  concierge digests until re-proven cold with true claims.

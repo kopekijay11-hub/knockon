@@ -4,6 +4,26 @@ Demo page: https://kopekijay11-hub.github.io/knockon/
 KnockOn shows what changed across a team's GitHub repositories each week. It is
 a weekly GitHub change digest for engineering teams.
 
+## Status
+
+Concierge-ready: the digest engine is built (discovery, snapshots/diffs, drift,
+relevance rules, one-command runner, validation tracker); public showcase and
+demo are live at https://kopekijay11-hub.github.io/knockon/.
+
+Cold-tested on unseen orgs: first pass got 30 of 40 items correct.
+Downstream-impact claims produced false positives, so downstream claims are
+suppressed in concierge digests until re-proven cold with true claims. Each item
+reports what changed, the affected service/component, and evidence per item.
+
+Waiting for a first team: recruiting volunteer teams of 10–40 engineers for
+three free hand-checked weekly digests; planned $99/month per team, nothing
+charged without say. No team uses or pays yet, and public examples are not
+customer results.
+
+Contact: kopekijay11@gmail.com or open an issue. No credentials or tokens in
+replies; private-repo support is not ready, so the first step is a conversation
+about access, not sending secrets.
+
 ## Who it is for
 
 Engineering teams of 10–40 engineers who want to see, in one place, the
