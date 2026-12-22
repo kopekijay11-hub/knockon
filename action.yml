@@ -1,0 +1,65 @@
+name: KnockOn Release Notes
+description: Checkable release notes (New / Improved / Fixed) from a repository's commits in a window, each linked to its commit.
+author: KnockOn
+branding:
+  icon: file-text
+  color: blue
+
+inputs:
+  repo:
+    description: owner/repo on public GitHub, or a local path to a git repository.
+    required: true
+  days:
+    description: Trailing window in days. Ignored when since/until are set.
+    required: false
+    default: "7"
+  since:
+    description: ISO-8601 UTC window start, inclusive (use with until).
+    required: false
+  until:
+    description: ISO-8601 UTC window end, exclusive (use with since).
+    required: false
+  out:
+    description: Path to write the Markdown notes to.
+    required: false
+    default: release-notes.md
+  python-version:
+    description: Python version used to run KnockOn.
+    required: false
+    default: "3.12"
+
+outputs:
+  notes:
+    description: Path to the generated Markdown notes.
+    value: ${{ steps.generate.outputs.notes }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install KnockOn
+      shell: bash
+      run: python -m pip install --disable-pip-version-check "knockon>=0.1.1,<0.2"
+
+    - name: Generate release notes
+      id: generate
+      shell: bash
+      env:
+        REPO: ${{ inputs.repo }}
+        DAYS: ${{ inputs.days }}
+        SINCE: ${{ inputs.since }}
+        UNTIL: ${{ inputs.until }}
+        OUT: ${{ inputs.out }}
+      run: |
+        args=(--out "$OUT")
+        if [ -n "$SINCE" ] || [ -n "$UNTIL" ]; then
+          args+=(--since "$SINCE" --until "$UNTIL")
+        else
+          args+=(--days "$DAYS")
+        fi
+        knockon-notes "$REPO" "${args[@]}"
+        echo "notes=$OUT" >> "$GITHUB_OUTPUT"

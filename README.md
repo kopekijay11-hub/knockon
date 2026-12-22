@@ -31,15 +31,14 @@ same `knockon-notes` and `knockon-notes-ui` commands.
 
 ## GitHub Action
 
-A composite action ships in `action/` of the source repository
-(`action/action.yml`, `action/example-workflow.yml`): it installs the package
-and runs the CLI on a trailing or fixed window. It is not on the Marketplace
-yet. Example workflow steps:
+A composite action is at the root of this repository (`action.yml`): it
+installs `knockon` from PyPI and runs the CLI on a trailing or fixed window.
+A ready example is in `examples/release-notes.yml`. Marketplace listing is
+prepared but not yet published. Example workflow steps:
 
 ```yaml
-- uses: actions/checkout@v4
 - id: notes
-  uses: ./action
+  uses: kopekijay11-hub/knockon@main
   with:
     repo: ${{ github.repository }}
     days: "30"
