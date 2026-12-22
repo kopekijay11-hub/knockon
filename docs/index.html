@@ -54,6 +54,28 @@
 </section>
 
 <section>
+<h2>Install and run</h2>
+<p><strong>Not yet on PyPI.</strong> The package is built and release-checked; publishing is still pending. Once it is published (Python 3.10+):</p>
+<pre>pip install knockon
+knockon-notes --help
+knockon-notes-ui   # local web UI at http://127.0.0.1:8765/</pre>
+<p>From a source checkout today: <code>python3 -m pip install .</code>, then the same two commands.</p>
+</section>
+
+<section>
+<h2>GitHub Action</h2>
+<p>A composite action ships in <code>action/</code> of the source repository and is not on the Marketplace yet. Example workflow steps:</p>
+<pre>- uses: actions/checkout@v4
+- id: notes
+  uses: ./action
+  with:
+    repo: ${{ github.repository }}
+    days: "30"
+    out: RELEASE-NOTES.md
+- run: cat "${{ steps.notes.outputs.notes }}"</pre>
+</section>
+
+<section>
 <h2>What the cold test measured</h2>
 <p>Five public repositories the engine had never been run on, with the set, rubric and labels committed before the runs (109 commits, 2026-12-07 to 2026-12-21):</p>
 <ul>

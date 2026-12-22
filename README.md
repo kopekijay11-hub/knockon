@@ -16,6 +16,38 @@ input, same output), runs locally/privately, nothing sent to third-party AI.
 No customers yet, and nothing is charged. Price is a hypothesis only:
 $9-15/month.
 
+## Install
+
+Not yet on PyPI - the package is built and release-checked, but publishing is
+still pending. Once it is published (Python 3.10+):
+
+```bash
+pip install knockon
+knockon-notes --help
+knockon-notes-ui        # local web UI at http://127.0.0.1:8765/
+```
+
+From a source checkout today: `python3 -m pip install .`, which installs the
+same `knockon-notes` and `knockon-notes-ui` commands.
+
+## GitHub Action
+
+A composite action ships in `action/` of the source repository
+(`action/action.yml`, `action/example-workflow.yml`): it installs the package
+and runs the CLI on a trailing or fixed window. It is not on the Marketplace
+yet. Example workflow steps:
+
+```yaml
+- uses: actions/checkout@v4
+- id: notes
+  uses: ./action
+  with:
+    repo: ${{ github.repository }}
+    days: "30"
+    out: RELEASE-NOTES.md
+- run: cat "${{ steps.notes.outputs.notes }}"
+```
+
 ## What the cold test showed
 
 On five unseen public repositories, with the set, rubric and labels committed
