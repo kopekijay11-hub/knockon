@@ -18,8 +18,7 @@ $9-15/month.
 
 ## Install
 
-Not yet on PyPI - the package is built and release-checked, but publishing is
-still pending. Once it is published (Python 3.10+):
+Published on PyPI (Python 3.10+):
 
 ```bash
 pip install knockon
