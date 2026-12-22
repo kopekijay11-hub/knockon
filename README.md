@@ -59,6 +59,12 @@ every bar, and recall on one repo was 88.2% (bar 90%), top-section recall
 missed on three repos and the review section exceeded its cap on three. The
 landing page states the same numbers and limitation.
 
+Reproducibility: the scoring scripts and their inputs are committed in the
+source repository at `releasenotes/examples/cold-v3-2026-12-21/score.py` and
+`releasenotes/examples/bench-2026-12-21/score.py` (inputs and committed outputs
+beside them); one notesnook label was added after the run for UTC window
+membership, recorded in `releasenotes/examples/COLD-V3-2026-12-21.md`.
+
 ## Waitlist
 
 Email kopekijay11@gmail.com with the subject "KnockOn release-notes waitlist",
