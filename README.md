@@ -1,59 +1,46 @@
 # KnockOn
-Demo page: https://kopekijay11-hub.github.io/knockon/
 
-KnockOn shows what changed across a team's GitHub repositories each week. It is
-a weekly GitHub change digest for engineering teams.
+Release notes you can check against your commits.
+
+- Landing / demo page: https://kopekijay11-hub.github.io/knockon/
+- Earlier team-digest demo (archive, kept for the record): https://kopekijay11-hub.github.io/knockon/archive.html
 
 ## Status
 
-Concierge-ready: the digest engine is built (discovery, snapshots/diffs, drift,
-relevance rules, one-command runner, validation tracker); public showcase and
-demo are live at https://kopekijay11-hub.github.io/knockon/.
+Prototype, now focused on release notes. KnockOn reads a repository's commits
+in a date window and writes customer-facing release notes - New / Improved /
+Fixed - plus an "Also changed - review" tier, with every item linked to its
+commit or pull request and every excluded change counted. Deterministic (same
+input, same output), runs locally/privately, nothing sent to third-party AI.
 
-Cold-tested on unseen orgs: first pass got 30 of 40 items correct.
-Downstream-impact claims produced false positives, so downstream claims are
-suppressed in concierge digests until re-proven cold with true claims. Each item
-reports what changed, the affected service/component, and evidence per item.
+No customers yet, and nothing is charged. Price is a hypothesis only:
+$9-15/month.
 
-Waiting for a first team: recruiting volunteer teams of 10–40 engineers for
-three free hand-checked weekly digests; planned $99/month per team, nothing
-charged without say. No team uses or pays yet, and public examples are not
-customer results.
+## What the cold test showed
 
-Contact: kopekijay11@gmail.com or open an issue. No credentials or tokens in
-replies; private-repo support is not ready, so the first step is a conversation
-about access, not sending secrets.
+On five unseen public repositories, with the set, rubric and labels committed
+before the runs: pooled recall 97.5% (77 of 79 customer-facing commits),
+top-section noise 5.7%, 23 actions needed versus 71 for GitHub generated
+release notes and 63 for git-cliff, 0 wrong items and 0 false claims.
 
-## Who it is for
+The pre-registered verdict is still NOT_CLEARLY_LESS_WORK: the rule requires
+every bar, and recall on one repo was 88.2% (bar 90%), top-section recall
+missed on three repos and the review section exceeded its cap on three. The
+landing page states the same numbers and limitation.
 
-Engineering teams of 10–40 engineers who want to see, in one place, the
-changes landed across their repos each week and the affected service or
-component for each change. Downstream effects are reported only where there is
-evidence; the current public examples show same-service effects and downstream
-impact is not yet proven.
+## Waitlist
 
-## Price
+Email kopekijay11@gmail.com with the subject "KnockOn release-notes waitlist",
+or open an issue at https://github.com/kopekijay11-hub/knockon/issues/new.
+No form service, no account, no mailing list: a reply is the waitlist.
 
-Planned price is a flat $99/month per team. No platform engineer is required
-to run it.
+## Archive
 
-## Current ask
-
-We are looking for volunteers from 10–40 person engineering teams to receive a hand-checked free weekly concierge digest. Reply by email or open an issue with (1) your team size, (2) a repo you would grant for the digest, and (3) where the digest should go. No credentials or tokens are requested in a reply; private-repo support is not ready as a product, so the first step is a conversation about access, not sending secrets. No commitment, no payment. No customer demand or payment is claimed for KnockOn at this stage.
-
-## Public-repo examples
-
-The example digests in the `digests/` directory are built from public GitHub
-repositories only (SigNoz and OpenTelemetry). They are public-repo examples,
-not customer results, and no private repositories or customer data are
-involved.
+The earlier weekly team-digest direction is kept for the record on the
+[archive page](https://kopekijay11-hub.github.io/knockon/archive.html) and in
+the `digests/` directory:
 
 - [SigNoz weekly digest (2026-11-24 to 2026-12-08)](digests/showcase-digest-04-signoz-2026-12-15.md)
 - [OpenTelemetry demo digest (2026-12-07)](digests/showcase-digest-02-opentelemetry-demo-2026-12-07.md)
-
-## Contact
-
-Questions or interest in trialling a free weekly digest: kopekijay11@gmail.com,
-or open an issue at https://github.com/kopekijay11-hub/knockon/issues
 
 Public showcase repository: https://github.com/kopekijay11-hub/knockon
