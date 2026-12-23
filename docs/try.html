@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KnockOn try-it — release notes for a public repository</title>
+<style>
+  html { line-height: 1.6; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; color: #1a1a1a; background: #ffffff; margin: 0; padding: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px 16px; }
+  header { margin-bottom: 28px; border-bottom: 1px solid #e5e5e5; padding-bottom: 24px; }
+  h1 { font-size: 30px; font-weight: 700; margin: 0 0 8px 0; letter-spacing: -0.5px; }
+  .dek { font-size: 17px; color: #4b4b4b; margin: 0; }
+  section { margin-bottom: 28px; }
+  h2 { font-size: 19px; font-weight: 700; margin: 0 0 10px 0; }
+  p { margin: 0 0 12px 0; }
+  a { color: #0b5ed6; text-decoration: underline; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+  .note { font-size: 14px; color: #555; border-left: 3px solid #d9d9d9; padding-left: 12px; margin: 0 0 12px 0; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 0 0 14px 0; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #333; margin-bottom: 4px; }
+  input[type=text] { font: inherit; padding: 8px 10px; border: 1px solid #b8b8b8; border-radius: 6px; min-width: 240px; }
+  select { font: inherit; padding: 8px 10px; border: 1px solid #b8b8b8; border-radius: 6px; background: #fff; }
+  button { font: inherit; font-weight: 600; padding: 9px 16px; border: 1px solid #0b5ed6; border-radius: 6px; color: #fff; background: #0b5ed6; cursor: pointer; }
+  button[disabled] { opacity: 0.55; cursor: default; }
+  #status { font-size: 14px; color: #444; min-height: 1.4em; margin: 0 0 10px 0; }
+  #out { display: none; }
+  footer { border-top: 1px solid #e5e5e5; padding-top: 20px; font-size: 14px; color: #555; }
+  @media (max-width: 480px) {
+    h1 { font-size: 25px; }
+    main { padding: 20px 12px 48px 12px; }
+    input[type=text] { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>KnockOn try-it</h1>
+<p class="dek">Release notes for a public GitHub repository, generated in your browser.</p>
+</header>
+
+<section>
+<h2>Generate notes</h2>
+<form id="form">
+  <div>
+    <label for="repo">Public repository</label>
+    <input id="repo" name="repo" type="text" placeholder="owner/repo" autocomplete="off" spellcheck="false" required>
+  </div>
+  <div>
+    <label for="days">Window</label>
+    <select id="days" name="days">
+      <option value="7">Last 7 days</option>
+      <option value="14" selected>Last 14 days</option>
+      <option value="30">Last 30 days</option>
+    </select>
+  </div>
+  <button id="go" type="submit">Generate</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<pre id="out" aria-label="Generated release notes"></pre>
+</section>
+
+<section>
+<h2>What this page does</h2>
+<ul>
+  <li>Reads <strong>public repositories only</strong> through the unauthenticated GitHub REST API. No token, no sign-in, no private repositories.</li>
+  <li>Runs the real KnockOn engine (<code>knockon</code> 0.1.1 from PyPI, shipped as a wheel on this site) in Python compiled to WebAssembly (<a href="https://pyodide.org/">Pyodide</a>).</li>
+  <li>Uses about <strong>one API request per commit</strong> in the window plus one listing request. The unauthenticated limit is <strong>60 requests per hour per visitor IP</strong>; the page refuses a window that would need more than 55.</li>
+  <li>Stores nothing and logs nothing: no cookies, no local storage, no analytics. Repository names go to <code>api.github.com</code> only, never to this site or any other service.</li>
+  <li>Shows the notes as plain text: commit titles are never inserted as HTML.</li>
+</ul>
+<p class="note">The first run downloads the Python runtime from the jsDelivr CDN and can take a few seconds. If GitHub returns a rate-limit error, wait for the hourly window to reset and try again.</p>
+</section>
+
+<footer>
+<p>KnockOn: release notes you can check against your commits. <a href="./index.html">Back to the landing page</a>.</p>
+</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script type="text/x-python" id="adapter">
+from __future__ import annotations
+
+from datetime import timedelta
+
+from releasenotes._shared.window import iso_utc, parse_iso
+from releasenotes.classify import build_notes
+from releasenotes.collect import Change, _resolve_title
+from releasenotes.render import render
+
+API = "https://api.github.com"
+MAX_CALLS = 55
+
+
+async def collect(owner, repo, start, end, fetch):
+    calls = 0
+    remaining = None
+
+    async def get(url):
+        nonlocal calls, remaining
+        calls += 1
+        data, headers = await fetch(url)
+        remaining = headers.get("remaining") or remaining
+        return data, headers
+
+    since = iso_utc(parse_iso(start) - timedelta(days=14))
+    until = iso_utc(parse_iso(end) + timedelta(days=14))
+    url = f"{API}/repos/{owner}/{repo}/commits?since={since}&until={until}&per_page=100"
+    raw = []
+    while url:
+        data, headers = await get(url)
+        raw.extend(data)
+        url = _next_link(headers)
+
+    start_dt, end_dt = parse_iso(start), parse_iso(end)
+    selected = [
+        item for item in raw
+        if start_dt <= parse_iso(item["commit"]["author"]["date"]) < end_dt
+    ]
+    selected.sort(key=lambda item: (
+        iso_utc(parse_iso(item["commit"]["author"]["date"])), item["sha"]
+    ))
+    if calls + len(selected) > MAX_CALLS:
+        raise ValueError(
+            f"too many commits for the unauthenticated GitHub API: {len(selected)} "
+            f"in this window plus {calls} listing request(s) would exceed the "
+            f"60-requests/hour limit. Narrow the window or pick a smaller repository."
+        )
+
+    changes = []
+    for item in selected:
+        detail, _ = await get(f"{API}/repos/{owner}/{repo}/commits/{item['sha']}")
+        message = item["commit"]["message"]
+        subject = message.split("\n", 1)[0]
+        body = message.split("\n\n", 1)[1] if "\n\n" in message else ""
+        title, pr_number = _resolve_title(subject, body)
+        changes.append(
+            Change(
+                sha=item["sha"],
+                subject=subject.strip(),
+                title=title,
+                body=body,
+                author=item["commit"]["author"]["name"],
+                effective_at=iso_utc(parse_iso(item["commit"]["author"]["date"])),
+                parents=tuple(p["sha"] for p in item["parents"]),
+                files=tuple(sorted({f["filename"] for f in detail.get("files") or []})),
+                pr_number=pr_number,
+            )
+        )
+
+    notes = build_notes(changes)
+    markdown = render(
+        notes, f"{owner}/{repo}", f"https://github.com/{owner}/{repo}", start, end
+    )
+    return markdown, calls, remaining or "?"
+
+
+def _next_link(headers):
+    for part in (headers.get("link") or "").split(","):
+        if 'rel="next"' in part:
+            return part.split(";")[0].strip().strip("<>")
+    return None
+</script>
+<script>
+(function () {
+  "use strict";
+  var pyodide = null;
+  var ready = null;
+  var form = document.getElementById("form");
+  var repoInput = document.getElementById("repo");
+  var daysInput = document.getElementById("days");
+  var button = document.getElementById("go");
+  var status = document.getElementById("status");
+  var out = document.getElementById("out");
+  var OWNER_REPO = /^[A-Za-z0-9][A-Za-z0-9_.-]*\/[A-Za-z0-9_.-]+$/;
+
+  function setStatus(text) { status.textContent = text; }
+  function show(text) { out.textContent = text; out.style.display = "block"; }
+
+  function isoSeconds(date) {
+    return date.toISOString().replace(/\.\d{3}Z$/, "Z");
+  }
+
+  async function boot() {
+    if (ready) return ready;
+    ready = (async function () {
+      setStatus("Loading the Python runtime…");
+      pyodide = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/" });
+      await pyodide.loadPackage("micropip");
+      var micropip = pyodide.pyimport("micropip");
+      setStatus("Installing the KnockOn engine…");
+      await micropip.install("./knockon-0.1.1-py3-none-any.whl");
+      await pyodide.runPythonAsync(document.getElementById("adapter").textContent);
+      await pyodide.runPythonAsync(
+        "from pyodide.http import pyfetch\n" +
+        "async def _page_fetch(url):\n" +
+        "    resp = await pyfetch(url, headers={'Accept': 'application/vnd.github+json'})\n" +
+        "    if resp.status != 200:\n" +
+        "        raise ValueError('GitHub API returned HTTP %s (the unauthenticated limit is 60 requests/hour)' % resp.status)\n" +
+        "    data = await resp.json()\n" +
+        "    return data, {'link': resp.headers.get('Link') or '', 'remaining': resp.headers.get('X-RateLimit-Remaining') or ''}\n"
+      );
+    })();
+    return ready;
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    var target = repoInput.value.trim();
+    if (!OWNER_REPO.test(target)) {
+      setStatus("Enter a public repository as owner/repo.");
+      return;
+    }
+    var parts = target.split("/");
+    var end = new Date();
+    end.setUTCSeconds(0, 0);
+    var start = new Date(end.getTime() - parseInt(daysInput.value, 10) * 86400000);
+    button.disabled = true;
+    out.style.display = "none";
+    try {
+      await boot();
+      setStatus("Reading commits from GitHub…");
+      pyodide.globals.set("owner", parts[0]);
+      pyodide.globals.set("repo", parts[1]);
+      pyodide.globals.set("start", isoSeconds(start));
+      pyodide.globals.set("end", isoSeconds(end));
+      var payload = await pyodide.runPythonAsync(
+        "import json as _json\n" +
+        "md, calls, remaining = await collect(owner, repo, start, end, _page_fetch)\n" +
+        "_json.dumps({'markdown': md, 'calls': calls, 'remaining': remaining})"
+      );
+      var result = JSON.parse(payload);
+      show(result.markdown);
+      setStatus("Done: " + result.calls + " API request(s); " + result.remaining + " left in this hour.");
+    } catch (error) {
+      show(String(error && error.message ? error.message : error));
+      setStatus("The run stopped. Nothing was stored or sent anywhere except the GitHub API reads.");
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
