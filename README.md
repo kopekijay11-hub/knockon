@@ -34,7 +34,7 @@ same `knockon-notes` and `knockon-notes-ui` commands.
 A composite action is at the root of this repository (`action.yml`): it
 installs `knockon` from PyPI and runs the CLI on a trailing or fixed window.
 A ready example is in `examples/release-notes.yml`. Marketplace listing is
-prepared but not yet published. Example workflow steps:
+live. Example workflow steps:
 
 ```yaml
 - id: notes
