@@ -38,7 +38,7 @@ live. Example workflow steps:
 
 ```yaml
 - id: notes
-  uses: kopekijay11-hub/knockon@main
+  uses: kopekijay11-hub/knockon@v1
   with:
     repo: ${{ github.repository }}
     days: "30"

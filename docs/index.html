@@ -68,7 +68,7 @@ knockon-notes-ui   # local web UI at http://127.0.0.1:8765/</pre>
 <p>A composite action is at the root of this repository (<code>action.yml</code>) and is live on the Marketplace. Example workflow steps:</p>
 <pre>- uses: actions/checkout@v4
 - id: notes
-  uses: ./action
+  uses: kopekijay11-hub/knockon@v1
   with:
     repo: ${{ github.repository }}
     days: "30"
