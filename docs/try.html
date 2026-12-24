@@ -66,7 +66,8 @@
 <h2>What this page does</h2>
 <ul>
   <li>Reads <strong>public repositories only</strong> through the unauthenticated GitHub REST API. No token, no sign-in, no private repositories.</li>
-  <li>Runs the real KnockOn engine (<code>knockon</code> 0.1.1 from PyPI, shipped as a wheel on this site) in Python compiled to WebAssembly (<a href="https://pyodide.org/">Pyodide</a>).</li>
+  <li>Runs the real KnockOn engine (<code>knockon</code> 0.1.2 from PyPI, shipped as a wheel on this site) in Python compiled to WebAssembly (<a href="https://pyodide.org/">Pyodide</a>).</li>
+  <li class="note">Honesty: this try-it runs engine 0.1.2, which includes feature-branch PR merges and excludes dependency-only maintenance. It is <strong>not yet tested on unseen repositories</strong>; treat the output as a preview, not a validated result.</li>
   <li>Uses about <strong>one API request per commit</strong> in the window plus one listing request. The unauthenticated limit is <strong>60 requests per hour per visitor IP</strong>; the page refuses a window that would need more than 55.</li>
   <li>Stores nothing and logs nothing: no cookies, no local storage, no analytics. Repository names go to <code>api.github.com</code> only, never to this site or any other service.</li>
   <li>Shows the notes as plain text: commit titles are never inserted as HTML.</li>
@@ -191,7 +192,7 @@ def _next_link(headers):
       await pyodide.loadPackage("micropip");
       var micropip = pyodide.pyimport("micropip");
       setStatus("Installing the KnockOn engine…");
-      await micropip.install("./knockon-0.1.1-py3-none-any.whl");
+      await micropip.install("./knockon-0.1.2-py3-none-any.whl");
       await pyodide.runPythonAsync(document.getElementById("adapter").textContent);
       await pyodide.runPythonAsync(
         "from pyodide.http import pyfetch\n" +
